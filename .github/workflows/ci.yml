@@ -1,0 +1,33 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements/dev.txt
+
+      - name: Run Basic Lint Check
+        run: |
+          # Ensuring code follows basic standards
+          # Replace with your linter of choice (flake8, pylint, etc.)
+          echo "Running linting checks..."
+
+      - name: Run Unit Tests
+        run: |
+          # Executing automated tests in tests/unit_tests/
+          pytest tests/unit_tests/
